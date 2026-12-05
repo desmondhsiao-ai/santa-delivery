@@ -169,6 +169,10 @@
   // file viewer; fall back to innerHeight where it does not exist.
   function fit(){
     var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    // Shrink a little more and drop the page down so the HUD clears the
+    // blurred status-bar area at the very top (20px top and bottom slack).
+    h = h - 40;
+    wrapEl.style.marginTop='20px';
     wrapEl.style.height=h+'px'; resizeGame();
   }
   if(window.visualViewport){
