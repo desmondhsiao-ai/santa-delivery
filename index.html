@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Santa Delivery — Centre Cross Delivery</title>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:#000; height:100%; }
-  html { -webkit-text-size-adjust:100%; }
+  html { -webkit-text-size-adjust:100%; overflow:hidden; }
   body { font-family:"Courier New", monospace; color:#fff; text-align:center; overflow:hidden; }
   /* v14 shell, proven on his phone: normal flow, #wrap, no fixed; height:100% (not 100dvh — the file viewer header makes dvh taller than the visible area); 16px slack so the trackpad sponsor is never cut off */
   #wrap { max-width:480px; margin:0 auto; padding:4px; height:calc(100% - 16px); display:flex; flex-direction:column; position:relative; background:#000; }
@@ -162,10 +162,24 @@
   // The file viewer's header makes %/dvh heights taller than the visible area,
   // so size the page to the real visible height instead.
   var wrapEl=document.getElementById('wrap');
-  function fit(){ wrapEl.style.height=window.innerHeight+'px'; resizeGame(); }
+  // Size the page to the REAL visible height. In Safari innerHeight counts
+  // the area under the toolbar / safe area, so the page ends up taller than
+  // the screen and the top and bottom get cut off with no way to scroll.
+  // visualViewport.height is the true visible height in Safari and in the
+  // file viewer; fall back to innerHeight where it does not exist.
+  function fit(){
+    var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    wrapEl.style.height=h+'px'; resizeGame();
+  }
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', fit);
+    window.visualViewport.addEventListener('scroll', fit);
+  }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', fit);
   fit();
+  setTimeout(fit, 120);
+  setTimeout(fit, 600);
   function setSanta(){ santa.style.left=sx+'px'; santa.style.top=sy+'px'; }
   function pointer(e){
     var r=game.getBoundingClientRect();
