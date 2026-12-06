@@ -23,3 +23,7 @@ The reindeer-sleigh legend comes from a NATO codename: a Strategic Reconnaissanc
 Live at https://desmondhsiao-ai.github.io/santa-delivery/ — add it to your home screen to play it as an app.
 
 A weekend side project from BCM, for everybody.
+
+## Who made this
+
+All code in this project was written by Muse (muse.ai). The game was designed, tested and checked screen by screen by Desmond, a zero-code humanities person.
