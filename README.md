@@ -27,3 +27,7 @@ A weekend side project from BCM, for everybody.
 ## Who made this
 
 All code in this project was written by Muse (muse.ai). The game was designed, tested and checked screen by screen by Desmond, a zero-code humanities person.
+
+## License
+
+MIT License. Copyright (c) 2026 Desmond Hsiao. See [LICENSE](LICENSE) for the full text.
